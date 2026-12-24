@@ -1,0 +1,5 @@
+/build/
+work-obj*.cf
+*.vcd
+*.ghw
+__pycache__/

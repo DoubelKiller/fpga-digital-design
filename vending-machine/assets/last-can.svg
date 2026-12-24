@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="492" viewBox="0 0 1040 492" role="img" aria-labelledby="title desc">
+<title id="title">Selling the last can, then refilling</title>
+<desc id="desc">The price stays at four kroner. Ten kroner falls to six on the first purchase. The next request raises an alarm. Refilling leaves six kroner, and the next purchase leaves two.</desc>
+<rect width="1040" height="492" rx="18" fill="#102a40"/>
+<text x="35" y="47" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="29" font-weight="700" fill="#f4fbff">What happens to the last 6 kr?</text>
+<text x="1004" y="46" text-anchor="end" font-family="ui-monospace,Consolas,monospace" font-size="17" font-weight="500" fill="#75ebd1">RTL TRACE   /   PRICE 04 KR</text>
+<text x="34" y="92" text-anchor="start" font-family="ui-monospace,Consolas,monospace" font-size="17" font-weight="500" fill="#a8c9d6">ACTION</text>
+<text x="273" y="92" text-anchor="start" font-family="ui-monospace,Consolas,monospace" font-size="17" font-weight="500" fill="#a8c9d6">CREDIT</text>
+<text x="433" y="92" text-anchor="start" font-family="ui-monospace,Consolas,monospace" font-size="17" font-weight="500" fill="#a8c9d6">INVENTORY LEDS</text>
+<text x="866" y="92" text-anchor="start" font-family="ui-monospace,Consolas,monospace" font-size="17" font-weight="500" fill="#a8c9d6">OUTPUT</text>
+<path d="M32 108H1008" fill="none" stroke="#325065" stroke-width="1"/>
+<text x="34" y="143" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="600" fill="#f4fbff">One can left</text>
+<text x="274" y="143" text-anchor="start" font-family="ui-monospace,Consolas,monospace" font-size="22" font-weight="500" fill="#f9fdff">10 kr</text>
+<rect x="434" y="126" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="457" y="126" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="480" y="126" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="503" y="126" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="526" y="126" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="549" y="126" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="572" y="126" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="595" y="126" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="618" y="126" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="641" y="126" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="664" y="126" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="687" y="126" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="710" y="126" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="733" y="126" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<text x="808" y="142" text-anchor="end" font-family="ui-monospace,Consolas,monospace" font-size="18" font-weight="500" fill="#b2d1df">01</text>
+<text x="866" y="143" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#abc6d6">Idle</text>
+<path d="M32 160H1008" fill="none" stroke="#325065" stroke-width="1"/>
+<text x="34" y="195" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="600" fill="#f4fbff">Buy</text>
+<text x="274" y="195" text-anchor="start" font-family="ui-monospace,Consolas,monospace" font-size="22" font-weight="500" fill="#f9fdff">06 kr</text>
+<rect x="434" y="178" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="457" y="178" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="480" y="178" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="503" y="178" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="526" y="178" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="549" y="178" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="572" y="178" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="595" y="178" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="618" y="178" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="641" y="178" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="664" y="178" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="687" y="178" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="710" y="178" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="733" y="178" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<text x="808" y="194" text-anchor="end" font-family="ui-monospace,Consolas,monospace" font-size="18" font-weight="500" fill="#b2d1df">00</text>
+<text x="866" y="195" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#ffba61">Release</text>
+<path d="M32 212H1008" fill="none" stroke="#325065" stroke-width="1"/>
+<text x="34" y="247" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="600" fill="#f4fbff">Keep holding</text>
+<text x="274" y="247" text-anchor="start" font-family="ui-monospace,Consolas,monospace" font-size="22" font-weight="500" fill="#f9fdff">06 kr</text>
+<rect x="434" y="230" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="457" y="230" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="480" y="230" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="503" y="230" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="526" y="230" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="549" y="230" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="572" y="230" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="595" y="230" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="618" y="230" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="641" y="230" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="664" y="230" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="687" y="230" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="710" y="230" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="733" y="230" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<text x="808" y="246" text-anchor="end" font-family="ui-monospace,Consolas,monospace" font-size="18" font-weight="500" fill="#b2d1df">00</text>
+<text x="866" y="247" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#ffba61">Release</text>
+<path d="M32 264H1008" fill="none" stroke="#325065" stroke-width="1"/>
+<text x="34" y="299" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="600" fill="#f4fbff">Buy again</text>
+<text x="274" y="299" text-anchor="start" font-family="ui-monospace,Consolas,monospace" font-size="22" font-weight="500" fill="#f9fdff">06 kr</text>
+<rect x="434" y="282" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="457" y="282" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="480" y="282" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="503" y="282" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="526" y="282" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="549" y="282" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="572" y="282" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="595" y="282" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="618" y="282" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="641" y="282" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="664" y="282" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="687" y="282" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="710" y="282" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<rect x="733" y="282" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<text x="808" y="298" text-anchor="end" font-family="ui-monospace,Consolas,monospace" font-size="18" font-weight="500" fill="#b2d1df">00</text>
+<text x="866" y="299" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#ff9383">Alarm</text>
+<path d="M32 316H1008" fill="none" stroke="#325065" stroke-width="1"/>
+<text x="34" y="351" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="600" fill="#f4fbff">Refill</text>
+<text x="274" y="351" text-anchor="start" font-family="ui-monospace,Consolas,monospace" font-size="22" font-weight="500" fill="#f9fdff">06 kr</text>
+<rect x="434" y="334" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="457" y="334" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="480" y="334" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="503" y="334" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="526" y="334" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="549" y="334" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="572" y="334" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="595" y="334" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="618" y="334" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="641" y="334" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="664" y="334" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="687" y="334" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="710" y="334" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="733" y="334" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<text x="808" y="350" text-anchor="end" font-family="ui-monospace,Consolas,monospace" font-size="18" font-weight="500" fill="#b2d1df">14</text>
+<text x="866" y="351" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#abc6d6">Idle</text>
+<path d="M32 368H1008" fill="none" stroke="#325065" stroke-width="1"/>
+<text x="34" y="403" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="600" fill="#f4fbff">Buy after refill</text>
+<text x="274" y="403" text-anchor="start" font-family="ui-monospace,Consolas,monospace" font-size="22" font-weight="500" fill="#f9fdff">02 kr</text>
+<rect x="434" y="386" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="457" y="386" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="480" y="386" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="503" y="386" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="526" y="386" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="549" y="386" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="572" y="386" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="595" y="386" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="618" y="386" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="641" y="386" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="664" y="386" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="687" y="386" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="710" y="386" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="733" y="386" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<text x="808" y="402" text-anchor="end" font-family="ui-monospace,Consolas,monospace" font-size="18" font-weight="500" fill="#b2d1df">13</text>
+<text x="866" y="403" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#ffba61">Release</text>
+<path d="M32 420H1008" fill="none" stroke="#325065" stroke-width="1"/>
+<text x="34" y="455" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="600" fill="#f4fbff">Buy with 2 kr</text>
+<text x="274" y="455" text-anchor="start" font-family="ui-monospace,Consolas,monospace" font-size="22" font-weight="500" fill="#f9fdff">02 kr</text>
+<rect x="434" y="438" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="457" y="438" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="480" y="438" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="503" y="438" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="526" y="438" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="549" y="438" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="572" y="438" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="595" y="438" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="618" y="438" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="641" y="438" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="664" y="438" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="687" y="438" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="710" y="438" width="17" height="18" rx="3" fill="#6ee6cb" stroke="#4c7080" stroke-width=".7"/>
+<rect x="733" y="438" width="17" height="18" rx="3" fill="#28495e" stroke="#4c7080" stroke-width=".7"/>
+<text x="808" y="454" text-anchor="end" font-family="ui-monospace,Consolas,monospace" font-size="18" font-weight="500" fill="#b2d1df">13</text>
+<text x="866" y="455" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#ff9383">Alarm</text>
+</svg>

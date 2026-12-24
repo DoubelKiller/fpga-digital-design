@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FPGA vending machine · Digital Electronics 2</title>
+<style>
+:root{color-scheme:light;--navy:#102a40;--ink:#132e42;--teal:#007763;--dim:#516779;--line:#d6e0e5;--mint:#5ff0cb;--amber:#ffbd5b;--red:#ff715c}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f7f8;color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(1090px,93%);margin:0 auto;padding:24px 0}
+header,.row,.top,.devices,.commands,.head,.presets,.feed li,.end{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--line);padding-bottom:18px}
+.brand{font-weight:740;display:flex;gap:12px;align-items:center}
+.brand svg{height:31px;width:31px}
+.tag,small,.m,.lamp,.slots,.digits-caption,.badge,.weight{font:600 12px/1.4 ui-monospace,Consolas,"Liberation Mono",monospace;letter-spacing:.065em;text-transform:uppercase}
+.tag{color:var(--teal)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(29px,4vw,43px);line-height:1.13;letter-spacing:-.043em;font-weight:720}
+h2{font-size:19px;letter-spacing:-.025em;line-height:1.3}
+.top{margin:27px 0 24px}
+.top p{margin-top:8px;color:var(--dim);font-size:15px}
+button{color:inherit;background:white;font:inherit;font-weight:650;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:10px 15px;min-height:44px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button:focus-visible,summary:focus-visible{outline:3px solid #ee9b20;outline-offset:3px}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.55;cursor:default}
+button:not(:disabled):hover{border-color:var(--teal)}
+.grid{display:grid;grid-template-columns:1.56fr 1fr;gap:18px;align-items:stretch}
+.board{background:var(--navy);color:white;padding:25px 28px 27px;border-radius:17px;box-shadow:0 10px 23px -17px #102a4066}
+.board button{color:white;border-color:#58728a;background:#233f55}
+.board button:hover:not(:disabled){background:#315770;border-color:var(--mint)}
+.head{border-bottom:1px solid #375166;padding-bottom:15px}
+.head .m{color:#c6dce9}
+.badge{color:var(--mint);background:#173f48;padding:5px 10px;border-radius:6px;display:inline-flex;gap:7px;align-items:center}
+.badge:before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%}
+.badge.alarm{background:#582e35;color:#ffaea2}
+.devices{gap:26px;margin:21px 0 23px}
+.display{flex:1}
+.digits-caption{display:flex;justify-content:space-around;color:#c1d9e7;gap:20px;margin-bottom:9px}
+.screen{background:#081620;border:1px solid #365164;border-radius:9px;display:flex;gap:6px;padding:15px 12px;box-shadow:inset 0 3px 8px #0005}
+.screen svg{width:0;flex:1;max-height:92px}
+.screen svg:nth-child(2){margin-right:11px}
+.screen polygon{fill:#291f25}
+.screen .on{fill:var(--red);filter:drop-shadow(0 0 2px #ff56334d)}
+.price{flex:1}
+.price .row{margin-bottom:3px}
+.price label,.stock .row label{font-size:14px;font-weight:580}
+.price strong,.stock strong{font-variant-numeric:tabular-nums;color:var(--mint)}
+.switches{display:flex;gap:3px;justify-content:space-between;margin-top:8px}
+.switches button{flex:1;background:none;border:1px solid transparent;color:#bfd6e6;padding:2px 1px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.switches .track{border:1px solid #375268;background:#081c2c;width:32px;height:55px;display:block;border-radius:5px;position:relative}
+.track:before{content:"";position:absolute;inset:auto 3px 3px;height:22px;border-radius:3px;background:linear-gradient(to bottom,#88a1b0 46%,#50667c 46% 55%,#88a1b0 55%);box-shadow:0 2px 4px #0005}
+[aria-checked=true] .track:before{top:3px;bottom:auto;background:linear-gradient(to bottom,var(--mint) 46%,#079779 46% 55%,var(--mint) 55%)}
+.weight{font-size:13px;letter-spacing:0}
+.lvl{font:12px monospace}
+[aria-checked=true] .lvl,[aria-checked=true] .weight{color:var(--mint)}
+.stock{padding:16px 0 18px;border-block:1px solid #375166}
+.lights{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-top:15px}
+.slots{flex:1;display:grid;grid-template-columns:repeat(14,1fr);gap:clamp(3px,.5vw,7px)}
+.lamp{font-size:10px;color:#bed3e1;text-align:center;display:flex;gap:6px;align-items:center;flex-direction:column}
+.slots i,.lamp i{display:block;width:100%;height:17px;border-radius:3px;background:#243f52;border:1px solid #405b6e}
+.lamp i{width:24px}
+.slots .live,#release.live{background:var(--mint);border-color:#b1ffed;box-shadow:0 0 9px #5ff0cb44}
+#alarm.live{background:var(--amber);border-color:#ffe8b3;box-shadow:0 0 9px #ffbd5b66}
+.commands{margin-top:20px;gap:9px}
+.commands button{padding:13px 10px;flex:1;white-space:nowrap;font-size:15px}
+.commands #buy{background:var(--mint);color:#082f32;border-color:transparent;flex:1.18}
+.commands #buy:hover,.commands #buy[aria-pressed=true]{background:#99ffe7}
+.hint{font-size:13px;color:#bdd2e1;margin-top:12px}
+aside{display:flex;flex-direction:column;gap:15px}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:20px 21px}
+.presets{margin:15px 0 11px;gap:7px;flex-wrap:wrap}
+.presets button{font-size:13px;padding:9px 10px;color:#1b5360;background:#f1f8f8;flex:1;white-space:nowrap}
+.presets [aria-current=true]{border-color:#008870;color:#006958;background:#e4f9f3}
+.note,.msg{font-size:14px;color:var(--dim)}
+.log{display:flex;flex-direction:column;flex:1}
+.log small{color:var(--teal)}
+.msg{background:#ebf8f4;border-left:3px solid #00a68b;border-radius:0 6px 6px 0;color:#15524c;margin-top:13px;padding:11px 12px;line-height:1.43}
+.msg.warn{color:#7d3e09;background:#fff3dd;border-color:#ee971a}
+.feed{margin:9px 0 0;padding:0;list-style:none}
+.feed li{font-size:13px;border-bottom:1px solid #e6edef;padding:9px 0;gap:7px}
+.feed li:last-child{border-bottom:none;padding-bottom:0}
+.feed b{font-weight:620;flex:1}
+.feed span,.feed code{font:12px/1.4 ui-monospace,Consolas,monospace;color:#577181;white-space:nowrap}
+.feed span{font-size:11px}
+.end{margin-top:20px;font-size:13px;color:var(--dim);gap:24px;align-items:baseline}
+.end strong{color:var(--ink)}
+.end a{color:var(--teal);white-space:nowrap}
+#reset{color:#365369;padding-inline:16px}
+@media(min-width:861px) and (max-width:1070px){.grid{grid-template-columns:1.48fr 1fr}.board{padding:20px}.card{padding:17px}.devices{gap:14px}.presets button{font-size:12px;padding:8px}.hint{font-size:12px}}
+@media(max-width:860px){main{width:min(620px,94%)}.grid{grid-template-columns:1fr}.end{flex-wrap:wrap;gap:6px}.top{align-items:flex-start;position:relative}.top h1{padding-right:85px}.top p{font-size:14px}.top #reset{position:absolute;right:0;top:-3px}.log{min-height:280px}}
+@media(max-width:540px){main{padding-top:16px}header{font-size:14px;padding-bottom:13px}.brand{gap:6px}.brand svg{width:25px;height:25px}.tag{font-size:10px;letter-spacing:0;text-align:right;max-width:100px}.top{margin:20px 0 16px}.top p{margin-top:12px}.board{padding:17px}.devices{display:block;margin:14px 0}.screen{padding:11px 19px}.screen svg{max-height:73px}.price{margin-top:16px}.switches{margin-top:5px}.switches button{gap:4px}.switches .track{height:46px}.track:before{height:18px}.lights{gap:9px}.lamp{font-size:9px}.slots i,.lamp i{height:14px}.commands{gap:6px;margin-top:14px}.commands button{font-size:13px;padding:11px 3px}.stock{padding:12px 0 11px}.head{padding-bottom:12px}.card{padding:16px}.presets button{padding:8px}.end{font-size:12px}.hint{font-size:12px}.m{font-size:11px}.digits-caption{margin-bottom:6px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="#007763" stroke-width="2.3" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="4"/><path d="M10 1v5m6-5v5m6-5v5M10 26v5m6-5v5m6-5v5M1 10h5m-5 6h5m-5 6h5m20-12h5m-5 6h5m-5 6h5M10 16h4v-5h5v10h4"/></svg>Digital Electronics 2</div>
+ <div class="tag">DTU 02139 · Group 12 · 2024</div>
+</header>
+<section class="top">
+ <div><h1>FPGA vending machine</h1><p>Set the price with five switches. Insert coins, then hold Buy to watch the output LEDs.</p></div>
+ <button id="reset">Reset</button>
+</section>
+<div class="grid">
+ <section class="board" aria-label="Interactive Basys 3 controls">
+  <div class="head"><span class="m">Basys 3 &nbsp;/&nbsp; Controls</span><span class="badge" id="state">Idle</span></div>
+  <div class="devices">
+   <div class="display">
+    <div class="digits-caption" id="caption"><span>Credit</span><span>Price</span></div>
+    <div class="screen" id="display" role="img"></div>
+   </div>
+   <div class="price">
+    <div class="row"><label id="pt">Price switches</label><strong id="price"></strong></div>
+    <div class="switches" role="group" aria-labelledby="pt" id="switches"></div>
+   </div>
+  </div>
+  <div class="stock">
+   <div class="row"><label>Inventory LEDs</label><strong id="count"></strong></div>
+   <div class="lights" aria-hidden="true">
+    <span class="lamp"><i id="release"></i>Release</span>
+    <div id="lamps" class="slots"></div>
+    <span class="lamp"><i id="alarm"></i>Alarm</span>
+   </div>
+  </div>
+  <div class="commands">
+    <button id="two">+2 kr</button><button id="five">+5 kr</button><button id="buy" aria-pressed="false">Buy</button><button id="refill">Refill</button>
+  </div>
+  <p class="hint">A held Buy counts once. Release it before the next purchase. Refill restores all 14 cans and keeps the remaining credit.</p>
+ </section>
+ <aside>
+  <section class="card">
+   <h2>Try a scenario</h2>
+   <div class="presets"><button id="sale">First sale</button><button id="last">Last can</button><button id="scroll">Idle text</button></div>
+   <p class="note" id="guide"></p>
+  </section>
+  <section class="card log">
+   <div class="row"><h2>Transaction log</h2><small>Latest first</small></div>
+   <div class="msg" id="result" role="status"></div>
+   <ol class="feed" id="history" aria-label="Latest five transactions"></ol>
+  </section>
+ </aside>
+</div>
+<footer class="end"><p><strong>Portfolio model.</strong> An interactive reconstruction of the 2024 team design. Each action represents a complete transaction. This page does not execute Chisel or emulate clock timing. Credit is capped at 99 kr. Reset keeps the switch settings.</p><a href="https://github.com/DoubelKiller">Eduard Lych ↗</a></footer>
+</main>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+let credit=0,price=7,stock=14,held=false,phase='Idle',index=0,step=0,timer=null;
+const buttons=['two','five','refill','last','sale','scroll'];
+const glyphs={0:63,1:6,2:91,3:79,4:102,5:109,6:125,7:7,8:127,9:111,C:57,O:63,A:119,L:56,'-':64,' ':0};
+const paths=['6,2 34,2 37,5 33,9 7,9 3,5','38,6 41,9 41,35 38,39 34,35 34,10','38,41 41,45 41,71 38,74 34,70 34,45','7,71 33,71 37,75 34,78 6,78 3,75','2,41 6,45 6,70 2,74 -1,71 -1,45','2,6 6,10 6,35 2,39 -1,35 -1,9','6,36.5 34,36.5 37,40 34,43.5 6,43.5 3,40'];
+const digits=[];
+for(let i=0;i<4;i++){
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+ svg.setAttribute('viewBox','-3 0 46 80');svg.setAttribute('aria-hidden','true');
+ for(const points of paths){const poly=document.createElementNS(ns,'polygon');poly.setAttribute('points',points);svg.append(poly)}
+ byId('display').append(svg);digits.push(svg);
+}
+for(let i=0;i<14;i++) byId('lamps').append(document.createElement('i'));
+for(const value of [16,8,4,2,1]){
+ const sw=document.createElement('button');sw.setAttribute('role','switch');sw.setAttribute('aria-label',value+' kr switch');
+ sw.dataset.value=value;
+ sw.innerHTML='<span class="weight">'+value+'</span><span class="track"></span><span class="lvl"></span>';
+ sw.onclick=()=>{if(!held){price^=value;record('Price '+price+' kr','Price set to '+price+' kr. Credit and stock are unchanged.')}};
+ byId('switches').append(sw);
+}
+const padded=n=>String(n).padStart(2,'0');
+function screen(){
+ const text=credit===0&&price===0;
+ if(text&&timer===null){index=0;timer=setInterval(()=>{index=(index+1)%10;screen()},1000)}
+ if(!text&&timer!==null){clearInterval(timer);timer=null;index=0}
+ const chars=text?'COCA-COLA    '.slice(index,index+4):padded(credit)+padded(price);
+ byId('caption').innerHTML=text?'<span>Idle message</span>':'<span>Credit</span><span>Price</span>';
+ byId('display').setAttribute('aria-label',text?'Idle message, COCA-COLA. Credit and price are zero.':'Credit '+credit+' kr. Price '+price+' kr.');
+ digits.forEach((digit,i)=>Array.from(digit.children).forEach((part,j)=>part.classList.toggle('on',!!(glyphs[chars[i]]&(1<<j)))));
+}
+function refresh(){
+ screen();byId('count').textContent=stock+(stock===1?' can':' cans')+' left';byId('price').textContent=price+' kr';
+ byId('state').textContent=phase;byId('state').classList.toggle('alarm',phase==='Alarm');
+ byId('release').classList.toggle('live',phase==='Release');byId('alarm').classList.toggle('live',phase==='Alarm');
+ Array.from(byId('lamps').children).forEach((lamp,i)=>lamp.classList.toggle('live',i<stock));
+ for(const sw of byId('switches').children){
+  const on=!!(price&Number(sw.dataset.value));sw.setAttribute('aria-checked',String(on));sw.lastChild.textContent=on?'1':'0';sw.disabled=held;
+ }
+ for(const id of buttons) byId(id).disabled=held;
+ byId('buy').setAttribute('aria-pressed',String(held));
+}
+function record(action,message,warning=false){
+ refresh();byId('result').textContent=message;byId('result').classList.toggle('warn',warning);
+ const row=document.createElement('li');
+ for(const [tag,value] of [['span',padded(step++)],['b',action],['code',padded(credit)+' kr · '+stock+(stock===1?' can':' cans')]]){
+  const el=document.createElement(tag);el.textContent=value;row.append(el);
+ }
+ const feed=byId('history');feed.prepend(row);if(feed.children.length>5)feed.lastChild.remove();
+}
+function load(id){
+ held=false;phase='Idle';step=0;stock=14;credit=0;
+ byId('history').replaceChildren();
+ for(const x of ['sale','last','scroll'])byId(x).setAttribute('aria-current',String(x===id));
+ let label='Reset',guide='Set a new price or insert a coin. The five switches add up to a value from 0 to 31 kr.';
+ if(id==='sale'){price=7;label='First sale';guide='Insert 5 kr and press Buy to trigger the alarm. Add 2 kr and try again. One can should leave the machine.'}
+ if(id==='last'){price=4;stock=1;credit=10;label='Last can';guide='Hold Buy to vend the last can. Try again with 6 kr left. The empty machine raises an alarm. Refill and retry to finish with 2 kr.'}
+ if(id==='scroll'){price=0;label='Idle text';guide='At zero price and zero credit the display scrolls. A purchase still needs positive credit. Insert 2 kr to see how a zero price works.'}
+ byId('guide').textContent=guide;
+ record(label,'Ready. Price '+price+' kr, credit '+credit+' kr, '+stock+(stock===1?' can':' cans')+' in stock.');
+}
+for(const id of ['sale','last','scroll','reset'])byId(id).onclick=()=>load(id);
+for(const [id,value] of [['two',2],['five',5]])byId(id).onclick=()=>{
+ if(held)return;
+ const old=credit;credit=Math.min(credit+value,99);
+ record('Coin +'+value+' kr',old+value>99?'Credit capped at 99 kr. The excess is discarded.':'Credit increased from '+old+' to '+credit+' kr.',old+value>99);
+};
+byId('refill').onclick=()=>{if(!held){stock=14;record('Refill','All 14 cans restored. Credit stays at '+credit+' kr.')}};
+function buy(){
+ if(held)return;
+ held=true;
+ if(stock===0||!credit||credit<price){
+  phase='Alarm';
+  record('Alarm',stock===0?'Sold out. Refill to use the remaining credit.':credit===0?'Zero credit. Insert a coin before buying.':'Short by '+(price-credit)+' kr. Credit and stock are unchanged.',true);
+ }else{
+  phase='Release';credit-=price;stock--;
+  record('Can released','One can released for '+price+' kr. '+credit+' kr remaining.'+(stock?'':' Now sold out.'));
+ }
+}
+function release(){if(held){held=false;phase='Idle';refresh()}}
+const key=byId('buy');
+key.onpointerdown=e=>{if(e.isPrimary&&e.button===0){key.setPointerCapture(e.pointerId);buy()}};
+key.onpointerup=key.onpointercancel=key.onlostpointercapture=release;
+key.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)buy()}};
+key.onkeyup=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();release()}};
+key.onclick=e=>{if(e.detail===0&&!held){buy();release()}};
+key.onblur=release;window.addEventListener('blur',release);
+load('sale');
+</script>
+</body>
+</html>
