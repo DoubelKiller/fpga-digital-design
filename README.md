@@ -6,7 +6,7 @@
 
 A brake signal arrives partway through a turn. A customer holds the Buy button while taking the last can. In both designs, getting the next clock edge right matters as much as getting the final output right.
 
-[Rear lights and arithmetic](vhdl/CASE-STUDY.md) · [Vending machine](vending-machine/CASE-STUDY.md) · [Run the checks](#run-the-checks)
+[Rear lights and arithmetic](vhdl/CASE-STUDY.md) · [Vending machine](vending-machine/CASE-STUDY.md) · [Run the checks](#run-the-checks) · [Original Lab3-Digital repository](https://github.com/DoubelKiller/Lab3-Digital)
 
 ## A left turn under braking
 
@@ -39,9 +39,9 @@ make check
 | --- | --- |
 | `make check` | Python checks of VHDL equations and coursework models, including 144 paired lamp transitions and 256 adder inputs. Icarus runs the checked-in Verilog through 48,000 purchase decisions, 200 coin updates and a full transaction sequence. |
 | `make sim` | Two self-checking VHDL-2008 benches using GHDL. |
-| `make -C vending-machine test` | The separate display tests and original waveform driver using Java and sbt. |
+| `make -C vending-machine test` | Four Chisel display tests and the original waveform driver using JDK 21 and sbt 1.10.7. |
 
-[GitHub Actions](.github/workflows/ci.yml) runs the first two commands on pushes and pull requests. The display revision stays separate from the archived top level. These checks cover digital logic. Switch bounce, timing closure and electrical behaviour require further hardware tests.
+[GitHub Actions](.github/workflows/ci.yml) runs all three commands on pushes and pull requests. The Chisel job reproduces the one-clock mismatch in the original display, checks the revised display across 38,400 clocks and confirms that the archived driver writes a waveform. The revision stays separate from the archived top level. Switch bounce, timing closure and electrical behaviour require further hardware tests.
 
 ## Project history
 

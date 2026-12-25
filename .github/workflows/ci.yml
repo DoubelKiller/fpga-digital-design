@@ -25,3 +25,27 @@ jobs:
         run: make check
       - name: Simulate the VHDL designs
         run: make sim
+
+  chisel:
+    name: Chisel display regression and waveform
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: sbt/setup-sbt@9491e4c02f17d1c7117b88ca1d882a6eb61c1895 # v1.6.1
+        with:
+          sbt-runner-version: '1.10.7'
+          disk-cache: 'false'
+      - name: Exercise both display designs and run the archived driver
+        run: make -C vending-machine test
+      - name: Check that the display suite ran and the driver wrote a waveform
+        working-directory: vending-machine
+        run: |
+          test -s target/test-reports/TEST-DisplaySpec.xml
+          test -s test_run_dir/Vending_machine_test_should_pass/VendingMachine.vcd
